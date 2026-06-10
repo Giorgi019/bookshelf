@@ -24,5 +24,14 @@ public class BookService {
     public void deleteBook (Long id){bookRepository.deleteById(id);}
 
 
+    public List<Book> searchBooks(String keyword) {
+        return bookRepository.findByTitleContainingOrAuthorContaining(keyword, keyword);
+    }
+    public List<Book> getBooksByGenre(String genre) {
+        return bookRepository.findByGenre(genre);
+    }
 
+    public List<Book> getBooksByRead(boolean read) {
+        return bookRepository.findByRead(read);
+    }
 }

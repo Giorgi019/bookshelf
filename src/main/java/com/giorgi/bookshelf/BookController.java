@@ -12,8 +12,8 @@ public class BookController {
     @Autowired
     private BookService bookService;
 
-    @GetMapping
-    public List<Book> getBooks() { return bookService.getBooks(); }
+    //@GetMapping
+    //public List<Book> getBooks() { return bookService.getBooks(); }
 
     @GetMapping("/{id}")
     public Optional<Book> getBook(@PathVariable Long id){return bookService.getBook(id);}
@@ -29,5 +29,17 @@ public class BookController {
     @DeleteMapping ("/{id}")
     public void deleteBook(@PathVariable Long id){bookService.deleteBook(id);}
 
+    @GetMapping("/search")
+    public List<Book> searchBooks(@RequestParam String keyword){
+        return bookService.searchBooks(keyword);
+    }
+    @GetMapping
+    public List<Book> getBooks(
+            @RequestParam(required = false) String genre,
+            @RequestParam(required = false) Boolean read) {
+        if (genre != null) return bookService.getBooksByGenre(genre);
+        if (read != null) return bookService.getBooksByRead(read);
+        return bookService.getBooks();
+    }
 
 }
